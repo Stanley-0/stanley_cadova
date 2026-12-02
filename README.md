@@ -5,7 +5,7 @@ My Cardova digital business card: the page my NFC card and QR code open.
 <p align="center">
   <img src="qr.svg" alt="QR code for Stanley Braimah's Cardova profile" width="240"><br>
   <strong>Scan to open my profile</strong><br>
-  <a href="https://stanley-0.github.io/stanley_cadova/">stanley-0.github.io/stanley_cadova</a>
+  <a href="https://stanleycadova.vercel.app/">stanleycadova.vercel.app</a>
 </p>
 
 - **Founder, Cardova** · Accra, Ghana
@@ -19,4 +19,4 @@ Everything on the page comes from the **YOUR DETAILS** block near the top of the
 
 ## Hosting
 
-It's one static file with no build step, so it deploys as-is to Vercel or GitHub Pages. The QR code and `profileUrl` point to the GitHub Pages address above: turn it on in **Settings → Pages** (branch `main`, root folder). If you host it somewhere else instead, change `profileUrl` and regenerate `qr.svg`, then program that same address onto the NFC card.
+It's one static file with no build step, so it deploys as-is to Vercel or GitHub Pages. Live at **https://stanleycadova.vercel.app/**, deployed by Vercel from the `main` branch. The QR code above, `profileUrl` in the details block and the NFC card all point to that address. If the address ever changes, update `profileUrl`, regenerate `qr.svg` and reprogram the card.
