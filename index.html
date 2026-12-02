@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stanley Braimah</title>
+<meta name="description" content="Stanley Braimah, Founder of Cardova. Save my contact in one tap.">
+<meta name="theme-color" content="#0b0a09">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Layout idea: one narrow phone-width column, black and gold, ordered by what someone does after tapping:
+     see who you are, contact or save you, then look at your work. Single dark theme by design. */
+  :root {
+    --ink: #0b0a09;
+    --panel: #151310;
+    --line: #2b261f;
+    --paper: #f3ede2;
+    --dim: #a2988a;
+    --gold: #c9a24b;
+    --gold-hi: #e8cd8e;
+    --font-display: "Bodoni Moda", Didot, "Bodoni 72", Georgia, serif;
+    --font-body: "Manrope", "Segoe UI", system-ui, sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--ink); color: var(--paper); font-family: var(--font-body); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  body { min-height: 100%; background: radial-gradient(90% 40% at 50% 0%, rgba(201,162,75,0.16), transparent 70%), var(--ink); background-repeat: no-repeat; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
+  .col { width: min(460px, 100%); margin: 0 auto; padding: calc(28px + env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left)); }
+
+  .brand { display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; letter-spacing: 0.24em; color: var(--dim); }
+  .brand b { font-family: var(--font-display); font-weight: 500; color: var(--gold); letter-spacing: 0.32em; font-size: 0.85rem; }
+
+  .id { text-align: center; padding: 36px 0 8px; }
+  .avatar { width: 112px; height: 112px; margin: 0 auto; border-radius: 50%; border: 1px solid var(--gold); display: grid; place-items: center; overflow: hidden;
+    background: radial-gradient(circle at 35% 30%, #2c251c, #15120f 70%); box-shadow: 0 0 0 6px rgba(201,162,75,0.08), 0 20px 50px -20px rgba(201,162,75,0.5); }
+  .avatar span { font-family: var(--font-display); font-size: 2.6rem; color: var(--gold-hi); letter-spacing: 0.04em; }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  h1 { font-family: var(--font-display); font-weight: 400; font-size: 2.4rem; line-height: 1.1; margin: 22px 0 0; text-wrap: balance; }
+  .role { color: var(--gold-hi); font-weight: 600; font-size: 0.95rem; margin: 8px 0 0; }
+  .meta { color: var(--dim); font-size: 0.85rem; margin: 4px 0 0; }
+  .bio { color: var(--dim); font-size: 0.95rem; margin: 16px auto 0; max-width: 34ch; }
+
+  .actions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 28px; }
+  .act { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 4px 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel);
+    text-decoration: none; font-size: 0.75rem; font-weight: 600; transition: border-color .15s ease, background .15s ease; }
+  .act:hover { border-color: var(--gold); background: #1b1813; }
+  .act svg { width: 22px; height: 22px; stroke: var(--gold-hi); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+  .save { display: flex; justify-content: center; align-items: center; gap: 10px; width: 100%; margin-top: 12px; padding: 16px; border: 0; border-radius: 999px;
+    background: var(--gold); color: var(--ink); font: 600 1rem var(--font-body); cursor: pointer; text-decoration: none; transition: background .15s ease; }
+  .save:hover { background: var(--gold-hi); }
+  .save svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .status { min-height: 1.3em; text-align: center; color: var(--gold-hi); font-size: 0.82rem; margin: 8px 0 0; }
+
+  .block { margin-top: 30px; }
+  .label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin: 0 0 12px; }
+  .rows { border: 1px solid var(--line); border-radius: 16px; background: var(--panel); overflow: hidden; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 15px 18px; border-top: 1px solid var(--line); text-decoration: none; }
+  .row:first-child { border-top: 0; }
+  a.row:hover { background: #1b1813; }
+  .row .k { color: var(--dim); font-size: 0.82rem; flex-shrink: 0; }
+  .row .v { font-size: 0.92rem; text-align: right; overflow-wrap: anywhere; }
+  a.row .v::after { content: " \2197"; color: var(--gold); }
+
+  .work { display: grid; gap: 10px; }
+  .item { display: block; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); text-decoration: none; transition: border-color .15s ease; }
+  a.item:hover { border-color: var(--gold); }
+  .item .top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .item h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.3rem; margin: 0; }
+  .item .tag { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); white-space: nowrap; }
+  .item p { color: var(--dim); font-size: 0.88rem; margin: 6px 0 0; }
+  .item .go { display: inline-block; color: var(--gold-hi); font-size: 0.82rem; font-weight: 600; margin-top: 10px; }
+
+  .share { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: center; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+  .share svg { width: 112px; height: 112px; background: #f3ede2; border-radius: 10px; padding: 8px; display: block; }
+  .share p { margin: 0; color: var(--dim); font-size: 0.85rem; }
+  .share strong { display: block; color: var(--paper); font-weight: 600; font-size: 0.95rem; margin-bottom: 4px; }
+  .linkbtn { margin-top: 10px; background: transparent; border: 1px solid var(--line); color: var(--paper); border-radius: 999px; padding: 8px 14px; font: 600 0.78rem var(--font-body); cursor: pointer; }
+  .linkbtn:hover { border-color: var(--gold); }
+
+  .promo { margin-top: 34px; text-align: center; padding: 24px 18px; border-top: 1px solid var(--line); }
+  .promo p { margin: 0; color: var(--dim); font-size: 0.88rem; }
+  .promo a { display: inline-block; margin-top: 12px; color: var(--gold-hi); font-weight: 600; font-size: 0.9rem; text-decoration: none; border-bottom: 1px solid rgba(232,205,142,0.4); padding-bottom: 2px; }
+  .promo a:hover { border-color: var(--gold-hi); }
+  .foot { text-align: center; color: #6e665b; font-size: 0.72rem; letter-spacing: 0.2em; margin-top: 18px; }
+
+  @media (max-width: 360px) { .actions { grid-template-columns: repeat(2, minmax(0, 1fr)); } h1 { font-size: 2.1rem; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main class="col" id="app" aria-live="polite"></main>
+
+<script>
+/* =====================================================================
+   YOUR DETAILS: edit this block, save, and the whole page updates.
+   Leave a field as "" to hide it. Keep the quotes around every value.
+   ===================================================================== */
+const PROFILE = {
+  name: "Stanley Braimah",
+  initials: "SB",
+  title: "Founder, Cardova",
+  profession: "",              // e.g. "Software Developer & Penetration Tester"
+  location: "Accra, Ghana",
+  bio: "I founded Cardova to make the business card something that never goes out of date. Tap my card any time for my latest details.",
+  photo: "",                   // optional: a link to your photo, e.g. "https://.../me.jpg"
+
+  phone: "+233205448507",      // international format, used for Call
+  whatsapp: "233205448507",    // country code + number, no "+" or spaces
+  email: "braimahstanley0@gmail.com",
+  website: "https://cardova-mu.vercel.app/",
+  websiteLabel: "Cardova",
+
+  socials: [                   // add or remove lines: { label: "...", url: "..." }
+    { label: "GitHub", url: "https://github.com/Stanley-0" },
+    // { label: "LinkedIn", url: "https://www.linkedin.com/in/your-name" },
+    // { label: "Instagram", url: "https://instagram.com/your-handle" },
+    // { label: "TikTok", url: "https://tiktok.com/@your-handle" },
+  ],
+
+  work: [                      // your portfolio: title, tag, description, optional link
+    { title: "Cardova Connect", tag: "Founder", text: "NFC business cards linked to a live digital profile. This page is one.", url: "https://cardova-mu.vercel.app/" },
+    { title: "Cardova Dine", tag: "Coming soon", text: "QR table ordering, kitchen display and live bills for restaurants in Ghana.", url: "" },
+    { title: "Event Pass", tag: "Under construction", text: "Event ticketing platform: sellers list events, buyers pay with mobile money and get a QR ticket. Still being built, so some parts may not work yet.", url: "https://event-pass.ai.studio" },
+    { title: "Azeem Emporium", tag: "Client site", text: "Website for Azeem Emporium Limited, from redesign to deployment.", url: "https://azeememporium.com" },
+  ],
+
+  profileUrl: "https://cardova-mu.vercel.app/stanley/", // the address your card points to
+};
+/* ===================================================================== */
+
+const ICON = {
+  call: '<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+  wa: '<svg viewBox="0 0 24 24"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/></svg>',
+  mail: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+  web: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
+  save: '<svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>',
+};
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+const P = PROFILE;
+const displayPhone = p => p.replace(/^\+233(\d{2})(\d{3})(\d{4})$/, "0$1 $2 $3");
+
+function vcard() {
+  const v = ["BEGIN:VCARD", "VERSION:3.0", `N:${P.name.split(" ").slice(-1)[0]};${P.name.split(" ").slice(0, -1).join(" ")};;;`, `FN:${P.name}`];
+  if (P.title) v.push(`TITLE:${[P.title, P.profession].filter(Boolean).join(" / ")}`);
+  if (P.title.includes("Cardova")) v.push("ORG:Cardova");
+  if (P.phone) v.push(`TEL;TYPE=CELL:${P.phone}`);
+  if (P.email) v.push(`EMAIL;TYPE=INTERNET:${P.email}`);
+  if (P.website) v.push(`URL:${P.website}`);
+  if (P.profileUrl) v.push(`URL;TYPE=Cardova:${P.profileUrl}`);
+  if (P.location) v.push(`ADR;TYPE=WORK:;;;${P.location.split(",")[0]};;;${(P.location.split(",")[1] || "").trim()}`);
+  v.push("END:VCARD");
+  return v.join("\r\n");
+}
+
+function render() {
+  const avatar = P.photo ? `<img src="${esc(P.photo)}" alt="${esc(P.name)}">` : `<span aria-hidden="true">${esc(P.initials)}</span>`;
+  const actions = [
+    P.phone && `<a class="act" href="tel:${esc(P.phone)}">${ICON.call}Call</a>`,
+    P.whatsapp && `<a class="act" href="https://wa.me/${esc(P.whatsapp)}" target="_blank" rel="noreferrer">${ICON.wa}WhatsApp</a>`,
+    P.email && `<a class="act" href="mailto:${esc(P.email)}">${ICON.mail}Email</a>`,
+    P.website && `<a class="act" href="${esc(P.website)}" target="_blank" rel="noreferrer">${ICON.web}Website</a>`,
+  ].filter(Boolean);
+  const details = [
+    P.phone && `<a class="row" href="tel:${esc(P.phone)}"><span class="k">${P.whatsapp && P.phone.replace(/\D/g, "") === P.whatsapp ? "Phone &amp; WhatsApp" : "Phone"}</span><span class="v">${esc(P.phone.replace(/^\+233(\d{2})(\d{3})(\d{4})$/, "+233 $1 $2 $3"))}</span></a>`,
+    P.whatsapp && P.phone.replace(/\D/g, "") !== P.whatsapp && `<a class="row" href="https://wa.me/${esc(P.whatsapp)}" target="_blank" rel="noreferrer"><span class="k">WhatsApp</span><span class="v">+${esc(P.whatsapp)}</span></a>`,
+    P.email && `<a class="row" href="mailto:${esc(P.email)}"><span class="k">Email</span><span class="v">${esc(P.email)}</span></a>`,
+    ...P.socials.map(s => `<a class="row" href="${esc(s.url)}" target="_blank" rel="noreferrer"><span class="k">${esc(s.label)}</span><span class="v">${esc(s.url.replace(/^https?:\/\/(www\.)?/, ""))}</span></a>`),
+  ].filter(Boolean);
+  const work = P.work.map(w => {
+    const inner = `<div class="top"><h3>${esc(w.title)}</h3><span class="tag">${esc(w.tag)}</span></div><p>${esc(w.text)}</p>${w.url ? `<span class="go">Visit ${esc(w.url.replace(/^https?:\/\//, "").replace(/\/$/, ""))} ↗</span>` : ""}`;
+    return w.url ? `<a class="item" href="${esc(w.url)}" target="_blank" rel="noreferrer">${inner}</a>` : `<div class="item">${inner}</div>`;
+  });
+
+  document.getElementById("app").innerHTML = `
+    <div class="brand"><b>CARDOVA</b><span>DIGITAL CARD</span></div>
+    <header class="id">
+      <div class="avatar">${avatar}</div>
+      <h1>${esc(P.name)}</h1>
+      <p class="role">${esc(P.title)}</p>
+      ${P.profession ? `<p class="meta">${esc(P.profession)}</p>` : ""}
+      ${P.location ? `<p class="meta">${esc(P.location)}</p>` : ""}
+      ${P.bio ? `<p class="bio">${esc(P.bio)}</p>` : ""}
+    </header>
+    <nav class="actions" aria-label="Contact ${esc(P.name)}">${actions.join("")}</nav>
+    <a class="save" id="save" href="#" download="${esc(P.name.replace(/\s+/g, "-"))}.vcf">${ICON.save}Save Contact</a>
+    <p class="status" id="status"></p>
+
+    ${details.length ? `<section class="block"><h2 class="label">Contact</h2><div class="rows">${details.join("")}</div></section>` : ""}
+    ${work.length ? `<section class="block"><h2 class="label">Work</h2><div class="work">${work.join("")}</div></section>` : ""}
+
+    <section class="block">
+      <h2 class="label">Share</h2>
+      <div class="share">
+        <svg viewBox="-1 -1 ${QR_N + 2} ${QR_N + 2}" shape-rendering="crispEdges" role="img" aria-label="QR code for this profile"><path fill="#0b0a09" d="${QR_D}"/></svg>
+        <div><strong>Scan to open this page</strong><p>Show this to anyone whose phone doesn't read NFC.</p>
+          <button class="linkbtn" id="copylink" type="button">Copy profile link</button></div>
+      </div>
+    </section>
+
+    <div class="promo"><p>Like this card? Get your own Cardova.</p>
+      <a href="https://wa.me/${esc(P.whatsapp)}?text=${encodeURIComponent("Hi, I saw your Cardova card. I'd like one too.")}" target="_blank" rel="noreferrer">Order on WhatsApp →</a></div>
+    <p class="foot">ONE TAP. INFINITE CONNECTIONS.</p>`;
+
+  const status = document.getElementById("status");
+  const save = document.getElementById("save");
+  try { save.href = URL.createObjectURL(new Blob([vcard()], { type: "text/vcard" })); } catch (e) {}
+  save.addEventListener("click", () => { status.textContent = "Opening contact card. Tap Add or Save on your phone."; });
+  document.getElementById("copylink").addEventListener("click", () => {
+    if (!navigator.clipboard) { status.textContent = P.profileUrl; return; }
+    navigator.clipboard.writeText(P.profileUrl).then(() => { status.textContent = "Profile link copied."; }, () => { status.textContent = P.profileUrl; });
+  });
+}
+const QR_N = 29, QR_D = "M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM16 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM11 1h1v1h-1zM14 1h1v1h-1zM16 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM18 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM15 3h1v1h-1zM17 3h1v1h-1zM20 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM22 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM0 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM28 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM23 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM5 11h1v1h-1zM9 11h1v1h-1zM15 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM23 11h1v1h-1zM28 11h1v1h-1zM0 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM14 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM20 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM3 13h1v1h-1zM8 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM19 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM0 15h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM10 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM27 15h1v1h-1zM0 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM14 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM2 17h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM10 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM23 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM0 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM26 18h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM21 19h1v1h-1zM23 19h1v1h-1zM26 19h1v1h-1zM1 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM12 21h1v1h-1zM16 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM11 22h1v1h-1zM14 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM27 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM10 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM20 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM14 26h1v1h-1zM20 26h1v1h-1zM23 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h1v1h-1zM11 27h1v1h-1zM12 27h1v1h-1zM16 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM19 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM23 28h1v1h-1zM27 28h1v1h-1z";
+render();
+</script>
+</body>
+</html>
