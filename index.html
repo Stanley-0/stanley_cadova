@@ -6,6 +6,7 @@
 <title>Stanley Braimah</title>
 <meta name="description" content="Stanley Braimah, Founder of Cardova. Save my contact in one tap.">
 <meta name="theme-color" content="#0b0a09">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23090909%22/%3E%3Cg fill=%22%23d5b878%22 transform=%22translate%288.6 8.5%29 scale%280.5%29%22%3E%3Cpath d=%22M77 22 50 6 12 28v44l38 22 27-16-12-7-15 9-26-15V35l26-15 15 9Z%22/%3E%3Cpath d=%22M80 36 94 50 80 64 66 50Z%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
@@ -177,7 +178,7 @@ function render() {
   });
 
   document.getElementById("app").innerHTML = `
-    <div class="brand"><b>CARDOVA</b><span>DIGITAL CARD</span></div>
+    <div class="brand"><span class="cv-logo" style="display:inline-flex;align-items:center;gap:4.6px"><svg viewBox="10 4 86 92" width="20.3" height="21.7" aria-hidden="true" style="display:block"><g fill="#d5b878"><path d="M77 22 50 6 12 28v44l38 22 27-16-12-7-15 9-26-15V35l26-15 15 9Z"/><path d="M80 36 94 50 80 64 66 50Z"/></g></svg><span style="font-family:Georgia,\'Times New Roman\',serif;font-size:19px;line-height:1;letter-spacing:-0.05em;color:#d5b878">cardova</span></span><span>DIGITAL CARD</span></div>
     <header class="id">
       <div class="avatar">${avatar}</div>
       <h1>${esc(P.name)}</h1>
