@@ -63,7 +63,7 @@
   .row { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 15px 18px; border-top: 1px solid var(--line); text-decoration: none; }
   .row:first-child { border-top: 0; }
   a.row:hover { background: #1b1813; }
-  .row .k { color: var(--dim); font-size: 0.82rem; flex-shrink: 0; }
+  .row .k { color: var(--paper); font-size: 0.92rem; flex-shrink: 0; }
   .row .v { font-size: 0.92rem; text-align: right; overflow-wrap: anywhere; }
   a.row .v::after { content: " \2197"; color: var(--gold); }
 
@@ -113,7 +113,7 @@ const PROFILE = {
   phone: "+233205448507",      // international format, used for Call
   whatsapp: "233205448507",    // country code + number, no "+" or spaces
   email: "braimahstanley0@gmail.com",
-  website: "https://cardova-mu.vercel.app/",
+  website: "https://cardova-512593701914.europe-west2.run.app",
   snapchat: "",                 // Snapchat username, shown as a button at the top
   websiteLabel: "Cardova",
 
@@ -126,7 +126,7 @@ const PROFILE = {
   ],
 
   work: [                      // your portfolio: title, tag, description, optional link
-    { title: "Cardova Connect", tag: "Founder", text: "NFC business cards linked to a live digital profile. This page is one.", url: "https://cardova-mu.vercel.app/" },
+    { title: "Cardova Connect", tag: "Founder", text: "NFC business cards linked to a live digital profile. This page is one.", url: "https://cardova-512593701914.europe-west2.run.app" },
     { title: "Cardova Dine", tag: "Coming soon", text: "QR table ordering, kitchen display and live bills for restaurants in Ghana.", url: "" },
     { title: "Event Pass", tag: "Under construction", text: "Event ticketing platform: sellers list events, buyers pay with mobile money and get a QR ticket. Still being built, so some parts may not work yet.", url: "https://event-pass.ai.studio" },
     { title: "Azeem Emporium", tag: "Client site", text: "Website for Azeem Emporium Limited, from redesign to deployment.", url: "https://azeememporium.com" },
@@ -171,13 +171,13 @@ function render() {
     P.snapchat && `<a class="act" href="https://www.snapchat.com/add/${esc(P.snapchat)}" target="_blank" rel="noreferrer">${ICON.snap}Snapchat</a>`,
   ].filter(Boolean);
   const details = [
-    P.phone && `<a class="row" href="tel:${esc(P.phone)}"><span class="k">${P.whatsapp && P.phone.replace(/\D/g, "") === P.whatsapp ? "Phone &amp; WhatsApp" : "Phone"}</span><span class="v">${esc(P.phone.replace(/^\+233(\d{2})(\d{3})(\d{4})$/, "+233 $1 $2 $3"))}</span></a>`,
-    P.whatsapp && P.phone.replace(/\D/g, "") !== P.whatsapp && `<a class="row" href="https://wa.me/${esc(P.whatsapp)}" target="_blank" rel="noreferrer"><span class="k">WhatsApp</span><span class="v">+${esc(P.whatsapp)}</span></a>`,
-    P.email && `<a class="row" href="mailto:${esc(P.email)}"><span class="k">Email</span><span class="v">${esc(P.email)}</span></a>`,
-    ...P.socials.map(s => `<a class="row" href="${esc(s.url)}" target="_blank" rel="noreferrer"><span class="k">${esc(s.label)}</span><span class="v">${esc(s.url.replace(/^https?:\/\/(www\.)?/, ""))}</span></a>`),
+    P.phone && `<a class="row" href="tel:${esc(P.phone)}"><span class="k">${P.whatsapp && P.phone.replace(/\D/g, "") === P.whatsapp ? "Phone &amp; WhatsApp" : "Phone"}</span><span class="v" aria-hidden="true"></span></a>`,
+    P.whatsapp && P.phone.replace(/\D/g, "") !== P.whatsapp && `<a class="row" href="https://wa.me/${esc(P.whatsapp)}" target="_blank" rel="noreferrer"><span class="k">WhatsApp</span><span class="v" aria-hidden="true"></span></a>`,
+    P.email && `<a class="row" href="mailto:${esc(P.email)}"><span class="k">Email</span><span class="v" aria-hidden="true"></span></a>`,
+    ...P.socials.map(s => `<a class="row" href="${esc(s.url)}" target="_blank" rel="noreferrer"><span class="k">${esc(s.label)}</span><span class="v" aria-hidden="true"></span></a>`),
   ].filter(Boolean);
   const work = P.work.map(w => {
-    const inner = `<div class="top"><h3>${esc(w.title)}</h3><span class="tag">${esc(w.tag)}</span></div><p>${esc(w.text)}</p>${w.url ? `<span class="go">Visit ${esc(w.url.replace(/^https?:\/\//, "").replace(/\/$/, ""))} ↗</span>` : ""}`;
+    const inner = `<div class="top"><h3>${esc(w.title)}</h3><span class="tag">${esc(w.tag)}</span></div><p>${esc(w.text)}</p>`;
     return w.url ? `<a class="item" href="${esc(w.url)}" target="_blank" rel="noreferrer">${inner}</a>` : `<div class="item">${inner}</div>`;
   });
 
