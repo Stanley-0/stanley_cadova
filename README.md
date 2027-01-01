@@ -5,7 +5,7 @@ My Cardova digital business card: the page my NFC card and QR code open.
 <p align="center">
   <img src="qr.svg" alt="QR code for Stanley Braimah's Cardova profile" width="240"><br>
   <strong>Scan to open my profile</strong><br>
-  <a href="https://stanleycadova.vercel.app/">stanleycadova.vercel.app</a>
+  <a href="stanley-0-stanleycadova.vercel.app/"</a>
 </p>
 
 - **Founder, Cardova** · Accra, Ghana
