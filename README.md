@@ -19,4 +19,4 @@ Everything on the page comes from the **YOUR DETAILS** block near the top of the
 
 ## Hosting
 
-It's one static file with no build step, so it deploys as-is to Vercel or GitHub Pages. Live at **https://stanleycadova.vercel.app/**, deployed by Vercel from the `main` branch. The QR code above, `profileUrl` in the details block and the NFC card all point to that address. If the address ever changes, update `profileUrl`, regenerate `qr.svg` and reprogram the card.
+It's one static file with no build step, so it deploys as-is to Vercel or GitHub Pages. Live at **stanley-0-stanleycadova.vercel.app/**, deployed by Vercel from the `main` branch. The QR code above, `profileUrl` in the details block and the NFC card all point to that address. If the address ever changes, update `profileUrl`, regenerate `qr.svg` and reprogram the card.
